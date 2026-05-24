@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Editor</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: rgb(20, 20, 20);
+    }
+
+    #container {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs/loader.js"></script>
+</head>
+
+<body>
+  <div id="container"></div>
+
+  <script>
+    require.config({
+      paths: {
+        vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs"
+      }
+    });
+
+    require(["vs/editor/editor.main"], function () {
+
+      monaco.editor.defineTheme("potassium", {
+        base: "vs-dark",
+        inherit: true,
+        rules: [
+          { token: "keyword", foreground: "B77DFF" },
+          { token: "string", foreground: "A6E3A1" },
+          { token: "comment", foreground: "6A6A6A" },
+          { token: "number", foreground: "F9C74F" }
+        ],
+        colors: {
+          "editor.background": "#141414",
+          "editor.foreground": "#E6E6E6",
+          "editorCursor.foreground": "#B77DFF",
+          "editor.selectionBackground": "#3A1F5A",
+          "editor.lineHighlightBackground": "#1A1A1A",
+          "editorLineNumber.foreground": "#3C3C3C",
+          "editorLineNumber.activeForeground": "#B77DFF",
+          "editorIndentGuide.background": "#222222"
+        }
+      });
+
+      monaco.editor.create(document.getElementById("container"), {
+        value: 'print("working 2026")',
+        language: "lua",
+        theme: "potassium",
+        fontSize: 14,
+        fontFamily: "JetBrains Mono, monospace",
+        minimap: { enabled: false },
+        automaticLayout: true,
+        scrollBeyondLastLine: false
+      });
+
+    });
+  </script>
+</body>
+</html>
